@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparkPC - Free, open-source PC care</title>
+  <meta name="description" content="SparkPC is a free, open-source suite for protecting, speeding up, and organizing your PC. Meet SparkPC Antivirus, Tuneup, and Commander.">
+  <meta name="theme-color" content="#082a1e">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SparkPC home">
+        <img src="assets/logo-mark.svg" alt="">
+        <span>Spark<span>PC</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Main navigation">
+        <details class="nav-menu">
+          <summary>
+            Products
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+          </summary>
+          <div class="nav-menu-panel">
+            <a href="antivirus.html">
+              <img src="assets/products/antivirus.svg" alt="">
+              <span><strong>SparkPC Antivirus</strong><small>Scans, shields, firewall and privacy</small></span>
+            </a>
+            <a href="tuneup.html">
+              <img src="assets/products/tuneup.png" alt="">
+              <span><strong>SparkPC Tuneup</strong><small>Cleanup, startup, drivers and disks</small></span>
+            </a>
+            <a href="commander.html">
+              <img src="assets/products/commander.png" alt="">
+              <span><strong>SparkPC Commander</strong><small>Tabs, archives and a real terminal</small></span>
+            </a>
+          </div>
+        </details>
+        <a href="index.html#why">Why SparkPC</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="https://github.com/scorpionlegend" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <a class="btn btn--dark btn--small header-cta" href="downloads.html">
+        Download free
+        <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <svg class="icon icon-menu" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">The SparkPC suite · free &amp; open source</p>
+            <h1>A faster, cleaner, <span class="accent">safer</span> PC.</h1>
+            <p class="lede">Protection, performance, and file management that work together. Three native apps. One calmer way to run your computer.</p>
+            <div class="hero-actions">
+              <a class="btn btn--lime" href="#products">
+                Explore the suite
+                <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+              </a>
+              <a class="btn btn--ghost" href="downloads.html">
+                Download free
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
+              </a>
+            </div>
+            <ul class="trust-list">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Free &amp; open source</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>No account</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>No telemetry</li>
+            </ul>
+          </div>
+
+          <div class="hero-stage">
+            <span class="hero-orbit" aria-hidden="true"></span>
+            <span class="hero-orbit hero-orbit--inner" aria-hidden="true"></span>
+            <div class="hero-window">
+              <div class="hero-window__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>SparkPC Antivirus</span>
+              </div>
+              <img src="assets/screenshots/antivirus-overview.png" width="1280" height="820" fetchpriority="high" alt="The SparkPC Antivirus overview screen">
+            </div>
+            <div class="hero-float hero-float--top">
+              <span class="hero-float__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg></span>
+              <span><strong>Protection at a glance</strong><small>Shields, scans and firewall</small></span>
+            </div>
+            <div class="hero-float hero-float--bottom">
+              <span class="hero-float__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-broom"></use></svg></span>
+              <span><strong>Cleanup with a review</strong><small>Nothing changes silently</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-rail">
+          <a href="antivirus.html">
+            <img src="assets/products/antivirus.svg" alt="">
+            <span><strong>Antivirus</strong><small>Scans, shields &amp; firewall</small></span>
+          </a>
+          <a href="tuneup.html">
+            <img src="assets/products/tuneup.png" alt="">
+            <span><strong>Tuneup</strong><small>Clean, speed up &amp; update</small></span>
+          </a>
+          <a href="commander.html">
+            <img src="assets/products/commander.png" alt="">
+            <span><strong>Commander</strong><small>Tabs, archives &amp; terminal</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-set">
+          <span>Free &amp; open source</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>No account required</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>No telemetry</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>Windows · macOS · Linux</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>Built in Rust</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+        </div>
+        <div class="ticker-set">
+          <span>Free &amp; open source</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>No account required</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>No telemetry</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>Windows · macOS · Linux</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+          <span>Built in Rust</span>
+          <svg class="icon"><use href="assets/icons.svg#i-sparkles"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Meet the suite</p>
+            <h2>Three apps. One calmer computer.</h2>
+            <p>Each app does one job well - and each has its own home on GitHub. Start anywhere, then jump between them.</p>
+          </div>
+          <a class="btn btn--outline" href="downloads.html">
+            See all downloads
+            <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card product-card--antivirus reveal">
+            <div class="product-card__body">
+              <div class="product-card__top">
+                <img class="product-card__icon" src="assets/products/antivirus.svg" alt="SparkPC Antivirus icon">
+                <span class="product-card__badge">Security</span>
+              </div>
+              <h3>SparkPC <span>Antivirus</span></h3>
+              <p class="product-card__tagline">Big protection, small footprint.</p>
+              <p>Scans, shields, firewall, privacy tools and cleanup in one native window.</p>
+              <ul class="mini-list">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Smart, full &amp; custom scans</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Twelve protection shields</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Firewall, privacy &amp; quarantine</li>
+              </ul>
+            </div>
+            <div class="product-card__actions">
+              <a class="text-link text-link--plain" href="antivirus.html">Explore Antivirus <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://github.com/scorpionlegend/sparkpc-antivirus" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+            <div class="product-card__art">
+              <img src="assets/screenshots/antivirus-scans.png" width="1280" height="820" loading="lazy" alt="">
+            </div>
+          </article>
+
+          <article class="product-card product-card--tuneup reveal">
+            <div class="product-card__body">
+              <div class="product-card__top">
+                <img class="product-card__icon" src="assets/products/tuneup.png" alt="SparkPC Tuneup icon">
+                <span class="product-card__badge">Performance</span>
+              </div>
+              <h3>SparkPC <span>Tuneup</span></h3>
+              <p class="product-card__tagline">More space. Less drag.</p>
+              <p>A transparent tune-up utility that shows every finding before it changes anything.</p>
+              <ul class="mini-list">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Junk, privacy &amp; registry cleanup</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Startup manager &amp; live monitor</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Drivers, disks &amp; duplicates</li>
+              </ul>
+            </div>
+            <div class="product-card__actions">
+              <a class="text-link text-link--plain" href="tuneup.html">Explore Tuneup <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://github.com/scorpionlegend/sparkpc-tuneup" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+            <div class="product-card__art">
+              <img src="assets/screenshots/tuneup-dashboard.png" width="1010" height="680" loading="lazy" alt="">
+            </div>
+          </article>
+
+          <article class="product-card product-card--commander reveal">
+            <div class="product-card__body">
+              <div class="product-card__top">
+                <img class="product-card__icon" src="assets/products/commander.png" alt="SparkPC Commander icon">
+                <span class="product-card__badge">Files</span>
+              </div>
+              <h3>SparkPC <span>Commander</span></h3>
+              <p class="product-card__tagline">Your files, at browser speed.</p>
+              <p>A keyboard-friendly file explorer with browser-style tabs, archives and a real terminal.</p>
+              <ul class="mini-list">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Tabs that remember everything</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Nine folder views</li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Archive browsing &amp; embedded PTY</li>
+              </ul>
+            </div>
+            <div class="product-card__actions">
+              <a class="text-link text-link--plain" href="commander.html">Explore Commander <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://github.com/scorpionlegend/sparkpc-commander" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+            <div class="product-card__art">
+              <div class="app-mock" role="img" aria-label="Preview of the SparkPC Commander file explorer">
+                <div class="app-mock__titlebar">
+                  <span class="app-mock__traffic"><i></i><i></i><i></i></span>
+                  <div class="app-mock__tabs">
+                    <span class="app-mock__tab is-active">Documents</span>
+                    <span class="app-mock__tab">Projects</span>
+                    <span class="app-mock__tab-add">+</span>
+                  </div>
+                </div>
+                <div class="app-mock__toolbar">
+                  <b>←</b><b>→</b>
+                  <span class="app-mock__address">C:\Users\you\Documents</span>
+                </div>
+                <div class="app-mock__body">
+                  <div class="app-mock__sidebar" aria-hidden="true">
+                    <span class="is-active">Home</span>
+                    <span>Documents</span>
+                    <span>Downloads</span>
+                    <span>Pictures</span>
+                  </div>
+                  <div class="app-mock__files">
+                    <div class="app-mock__row app-mock__row--head"><span>Name</span><span>Modified</span><span>Size</span></div>
+                    <div class="app-mock__row"><span class="app-mock__name"><i></i>Projects</span><span>Today</span><span>--</span></div>
+                    <div class="app-mock__row"><span class="app-mock__name"><i></i>Tax docs</span><span>Yesterday</span><span>--</span></div>
+                    <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>notes.md</span><span>May 12</span><span>4 KB</span></div>
+                    <div class="app-mock__row"><span class="app-mock__name"><i class="zip"></i>backup.zip</span><span>May 10</span><span>28 MB</span></div>
+                    <div class="app-mock__row"><span class="app-mock__name"><i class="img"></i>screenshot.png</span><span>May 08</span><span>1.2 MB</span></div>
+                  </div>
+                </div>
+                <div class="app-mock__terminal" aria-hidden="true">
+                  <div class="app-mock__terminal-head"><span>Terminal</span><span>PowerShell</span></div>
+                  <div><span class="app-mock__prompt">PS C:\Users\you\Documents&gt;</span> <span class="app-mock__cursor"></span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="why">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why SparkPC</p>
+          <h2>Useful software. No funny business.</h2>
+          <p>No subscriptions, no account wall, no telemetry. Just focused desktop tools that tell you what they are doing.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-card--7 bento-card--dark reveal">
+            <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-lock"></use></svg></div>
+            <div>
+              <h3>Private by default.</h3>
+              <p>Your files, scans and settings stay on your machine. There is no account to create and no data to hand over.</p>
+              <div class="bento-tags">
+                <span>No account</span>
+                <span>No ads</span>
+                <span>No telemetry</span>
+              </div>
+            </div>
+            <span class="bento-lines" aria-hidden="true"></span>
+          </article>
+
+          <article class="bento-card bento-card--5 bento-card--mint reveal">
+            <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cpu"></use></svg></div>
+            <div>
+              <h3>Native, not a web page in a trench coat.</h3>
+              <p>Built in Rust with egui and Slint - quick starts, small footprints and interfaces that feel at home on your desktop.</p>
+              <div class="bento-tags">
+                <span>Rust</span>
+                <span>egui</span>
+                <span>Slint</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--5 bento-card--blue reveal">
+            <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layers"></use></svg></div>
+            <div>
+              <h3>Three jobs. Three focused apps.</h3>
+              <p>One for protection, one for speed, one for files. Open the one you need - or explore the whole suite.</p>
+              <div class="bento-stack" aria-hidden="true">
+                <img src="assets/products/antivirus.svg" alt="">
+                <img src="assets/products/tuneup.png" alt="">
+                <img src="assets/products/commander.png" alt="">
+                <span>The SparkPC suite</span>
+              </div>
+              <a class="text-link text-link--plain" href="#products">See all products <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--7 bento-card--lime reveal">
+            <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-code"></use></svg></div>
+            <div>
+              <h3>Open source, top to bottom.</h3>
+              <p>No black box. Read the code, open an issue, or build it yourself. The source and release notes are all on GitHub.</p>
+              <div class="bento-tags">
+                <span>MIT</span>
+                <span>Apache-2.0</span>
+                <span>Public on GitHub</span>
+              </div>
+              <a class="text-link text-link--plain" href="https://github.com/scorpionlegend" target="_blank" rel="noopener">Browse the source <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase" id="suite-tour">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">A closer look</p>
+          <h2>Real apps. Real screens.</h2>
+          <p>Switch between the three and see what each one brings to the desk.</p>
+        </div>
+
+        <div class="tour-tabs" role="tablist" aria-label="SparkPC product previews">
+          <button class="tour-tab" type="button" role="tab" id="tour-tab-antivirus" aria-controls="tour-panel-antivirus" aria-selected="true" data-tour-tab="antivirus">
+            <img src="assets/products/antivirus.svg" alt="">Antivirus
+          </button>
+          <button class="tour-tab" type="button" role="tab" id="tour-tab-tuneup" aria-controls="tour-panel-tuneup" aria-selected="false" tabindex="-1" data-tour-tab="tuneup">
+            <img src="assets/products/tuneup.png" alt="">Tuneup
+          </button>
+          <button class="tour-tab" type="button" role="tab" id="tour-tab-commander" aria-controls="tour-panel-commander" aria-selected="false" tabindex="-1" data-tour-tab="commander">
+            <img src="assets/products/commander.png" alt="">Commander
+          </button>
+        </div>
+
+        <div class="tour-panel" id="tour-panel-antivirus" role="tabpanel" aria-labelledby="tour-tab-antivirus" data-tour-panel="antivirus">
+          <div class="tour-panel__copy">
+            <img class="tour-panel__icon" src="assets/products/antivirus.svg" alt="">
+            <h3>A protection dashboard that tells you what is on.</h3>
+            <p>Smart Scan walks through six stages. Twelve shields show their state. The firewall is a page, not a hidden dialog.</p>
+            <ul class="tour-list">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Live scan progress with per-stage findings</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Protection areas for computer, web, hackers and data</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Quarantine, notifications and a scan scheduler</li>
+            </ul>
+            <div class="tour-panel__actions">
+              <a class="btn btn--lime btn--small" href="antivirus.html">Explore Antivirus <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://scorpionlegend.github.io/sparkpc-antivirus/" target="_blank" rel="noopener">Product site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+          <div class="tour-panel__media">
+            <div class="screen-frame">
+              <div class="screen-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>SparkPC Antivirus</span></div>
+              <img src="assets/screenshots/antivirus-protection.png" width="1280" height="820" loading="lazy" alt="SparkPC Antivirus protection screen">
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-panel" id="tour-panel-tuneup" role="tabpanel" aria-labelledby="tour-tab-tuneup" data-tour-panel="tuneup" hidden>
+          <div class="tour-panel__copy">
+            <img class="tour-panel__icon" src="assets/products/tuneup.png" alt="">
+            <h3>See the clutter before you clear it.</h3>
+            <p>Every category is sized first, every finding has a reason, and registry fixes get a backup. Nothing happens behind your back.</p>
+            <ul class="tour-list">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Junk, privacy and duplicate cleanup</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Startup manager and live performance monitor</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Disk analyzer, driver updater and battery health</li>
+            </ul>
+            <div class="tour-panel__actions">
+              <a class="btn btn--lime btn--small" href="tuneup.html">Explore Tuneup <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://github.com/scorpionlegend/sparkpc-tuneup" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+          <div class="tour-panel__media">
+            <div class="screen-frame">
+              <div class="screen-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>SparkPC Tuneup</span></div>
+              <img src="assets/screenshots/tuneup-dashboard.png" width="1010" height="680" loading="lazy" alt="SparkPC Tuneup dashboard">
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-panel" id="tour-panel-commander" role="tabpanel" aria-labelledby="tour-tab-commander" data-tour-panel="commander" hidden>
+          <div class="tour-panel__copy">
+            <img class="tour-panel__icon" src="assets/products/commander.png" alt="">
+            <h3>A file manager with actual tabs.</h3>
+            <p>Open a folder, an archive and a terminal without losing your place. Tabs remember where you were, and search looks all the way down.</p>
+            <ul class="tour-list">
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Browser-style tabs and nine folder views</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Browse zip, 7z, tar, ISO and more</li>
+              <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Embedded PowerShell terminal with vt100</li>
+            </ul>
+            <div class="tour-panel__actions">
+              <a class="btn btn--lime btn--small" href="commander.html">Explore Commander <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="https://scorpionlegend.github.io/sparkpc-commander/" target="_blank" rel="noopener">Product site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+          <div class="tour-panel__media">
+            <div class="app-mock" role="img" aria-label="Preview of the SparkPC Commander file explorer">
+              <div class="app-mock__titlebar">
+                <span class="app-mock__traffic"><i></i><i></i><i></i></span>
+                <div class="app-mock__tabs">
+                  <span class="app-mock__tab is-active">Documents</span>
+                  <span class="app-mock__tab">Downloads</span>
+                  <span class="app-mock__tab">Projects</span>
+                  <span class="app-mock__tab-add">+</span>
+                </div>
+              </div>
+              <div class="app-mock__toolbar">
+                <b>←</b><b>→</b>
+                <span class="app-mock__address">C:\Users\you\Documents</span>
+                <span class="app-mock__search">Search</span>
+              </div>
+              <div class="app-mock__body">
+                <div class="app-mock__sidebar" aria-hidden="true">
+                  <span class="is-active">Home</span>
+                  <span>Desktop</span>
+                  <span>Documents</span>
+                  <span>Downloads</span>
+                  <span>Pictures</span>
+                  <span>Music</span>
+                  <span>Videos</span>
+                  <span>This PC</span>
+                </div>
+                <div class="app-mock__files">
+                  <div class="app-mock__row app-mock__row--head"><span>Name</span><span>Modified</span><span>Size</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i></i>Projects</span><span>Today</span><span>--</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i></i>Tax docs</span><span>Yesterday</span><span>--</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>notes.md</span><span>May 12</span><span>4 KB</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i class="zip"></i>backup.zip</span><span>May 10</span><span>28 MB</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i class="img"></i>screenshot.png</span><span>May 08</span><span>1.2 MB</span></div>
+                  <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>setup.exe</span><span>May 03</span><span>8.4 MB</span></div>
+                </div>
+              </div>
+              <div class="app-mock__terminal" aria-hidden="true">
+                <div class="app-mock__terminal-head"><span>Terminal</span><span>PowerShell</span></div>
+                <div><span class="app-mock__prompt">PS C:\Users\you\Documents&gt;</span> Get-ChildItem<span class="app-mock__cursor"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="open-source">
+      <div class="container">
+        <div class="open-card reveal">
+          <div class="open-card__copy">
+            <p class="eyebrow">Open by design</p>
+            <h2>No black box. No hidden price.</h2>
+            <p>SparkPC is built in public. The source, the issues and the release notes are all on GitHub - so you can see exactly what runs on your computer.</p>
+            <div class="open-card__actions">
+              <a class="btn btn--dark" href="https://github.com/scorpionlegend" target="_blank" rel="noopener">
+                Browse the source
+                <svg class="icon icon--filled" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg>
+              </a>
+              <a class="btn btn--outline" href="#products">Meet the suite</a>
+            </div>
+          </div>
+          <div class="stats" aria-label="SparkPC at a glance">
+            <div class="stat"><strong>3</strong><span>desktop apps</span></div>
+            <div class="stat"><strong>0</strong><span>accounts needed</span></div>
+            <div class="stat"><strong>0</strong><span>telemetry</span></div>
+            <div class="stat"><strong>100%</strong><span>local by design</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-band">
+      <div class="container">
+        <div class="download-panel reveal">
+          <div class="download-panel__copy">
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Give your PC a little spark.</h2>
+            <p>Grab one app or all three. Free on Windows, macOS and Linux. No account, no credit card, no upsell.</p>
+          </div>
+          <div class="download-panel__actions">
+            <a class="btn btn--lime" href="downloads.html">
+              Go to downloads
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/scorpionlegend" target="_blank" rel="noopener">
+              View GitHub
+              <svg class="icon icon--filled" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="SparkPC home">
+            <img src="assets/logo-mark.svg" alt="">
+            <span>Spark<span>PC</span></span>
+          </a>
+          <p>Free, open-source PC care. Protect it, speed it up, and find your files - without an account or a subscription.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Products</h3>
+          <a href="antivirus.html">Antivirus</a>
+          <a href="tuneup.html">Tuneup</a>
+          <a href="commander.html">Commander</a>
+          <a href="downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <a href="https://github.com/scorpionlegend" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scorpionlegend.github.io/sparkpc-antivirus/" target="_blank" rel="noopener">Antivirus site</a>
+          <a href="https://scorpionlegend.github.io/sparkpc-commander/" target="_blank" rel="noopener">Commander site</a>
+          <a href="https://github.com/scorpionlegend/sparkpc-tuneup#readme" target="_blank" rel="noopener">Tuneup docs</a>
+        </div>
+        <div class="footer-col">
+          <h3>Project</h3>
+          <a href="index.html#why">Why SparkPC</a>
+          <a href="index.html#open-source">Open source</a>
+          <a href="https://github.com/scorpionlegend" target="_blank" rel="noopener">All repositories</a>
+          <a href="https://github.com/scorpionlegend" target="_blank" rel="noopener">Report an issue</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> SparkPC. Free and open source. SparkPC is an independent project, not affiliated with AVG or Gen Digital.</p>
+        <div class="footer-bottom__links">
+          <a href="https://github.com/scorpionlegend/sparkpc-commander/blob/main/LICENSE-MIT" target="_blank" rel="noopener">Licenses</a>
+          <a href="https://github.com/scorpionlegend" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
