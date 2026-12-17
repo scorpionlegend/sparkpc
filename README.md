@@ -1,5 +1,7 @@
 # SparkPC suite website
 
+**Live site:** <https://scorpionlegend.github.io/sparkpc/>
+
 A static, multi-page GitHub Pages site that connects the SparkPC products:
 
 - **SparkPC Antivirus** - `https://github.com/scorpionlegend/sparkpc-antivirus`
