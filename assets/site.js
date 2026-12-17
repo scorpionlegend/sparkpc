@@ -96,10 +96,11 @@
           "aria-label",
           `SparkPC Commander on ${platformNames[platform] || platform} showing the embedded terminal in its own full-width tab`
         );
-        mock.querySelectorAll("[data-platform-text]").forEach((element) => {
-          const value = element.dataset[platform];
-          if (typeof value === "string") element.textContent = value;
-        });
+      });
+
+      document.querySelectorAll("[data-platform-text]").forEach((element) => {
+        const value = element.dataset[platform];
+        if (typeof value === "string") element.textContent = value;
       });
     };
 

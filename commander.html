@@ -203,8 +203,8 @@
           <div class="callout">
             <span class="callout__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg></span>
             <div>
-              <h2>One portable executable.</h2>
-              <p>The Windows build is a single exe - no installer and no runtime. macOS and Linux packages are also listed on the releases page.</p>
+              <h2>Windows, macOS and Linux.</h2>
+              <p>Windows comes in both portable and installer versions - a standalone exe, or setup exe/msi. macOS and Linux packages are also listed on the releases page.</p>
             </div>
           </div>
         </div>
@@ -260,7 +260,7 @@
           <div>
             <p class="eyebrow">Keyboard-first</p>
             <h2>Keep your hands where they belong.</h2>
-            <p class="section-copy">Every tab, view and terminal action has a shortcut. Vim keys are there if you want them, but the mouse still works.</p>
+            <p class="section-copy">Every tab, view and terminal action has a shortcut. Pick your platform for the matching keys - Vim keys are there too, but the mouse still works.</p>
             <ul class="checklist">
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Browser-style tab shortcuts for opening and closing</li>
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Quick access to settings, terminal and help</li>
@@ -269,15 +269,72 @@
             </ul>
           </div>
           <div class="shortcut-card">
-            <div class="shortcut-card__head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-keyboard"></use></svg>Common shortcuts</div>
-            <div class="shortcut-row"><span>New tab / close tab</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>T</kbd><kbd>W</kbd></span></div>
-            <div class="shortcut-row"><span>Settings</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>,</kbd></span></div>
-            <div class="shortcut-row"><span>Terminal</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>`</kbd></span></div>
-            <div class="shortcut-row"><span>Copy / cut / paste</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>C</kbd><kbd>X</kbd><kbd>V</kbd></span></div>
-            <div class="shortcut-row"><span>Delete / rename</span><span class="shortcut-keys"><kbd>Del</kbd><kbd>F2</kbd></span></div>
-            <div class="shortcut-row"><span>Reload / help</span><span class="shortcut-keys"><kbd>F5</kbd><kbd>F1</kbd></span></div>
-            <div class="shortcut-row"><span>Back / forward</span><span class="shortcut-keys"><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
-            <div class="shortcut-row"><span>Vim keys (optional)</span><span class="shortcut-keys"><kbd>j</kbd><kbd>k</kbd><kbd>h</kbd><kbd>l</kbd><kbd>/</kbd></span></div>
+            <div class="shortcut-card__head">
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-keyboard"></use></svg>Common shortcuts</span>
+              <div class="platform-switcher platform-switcher--compact" role="group" aria-label="Shortcut platform">
+                <button class="platform-switcher__tab" type="button" data-platform-tab="windows" aria-pressed="true">Windows</button>
+                <button class="platform-switcher__tab" type="button" data-platform-tab="macos" aria-pressed="false">macOS</button>
+                <button class="platform-switcher__tab" type="button" data-platform-tab="linux" aria-pressed="false">Linux</button>
+              </div>
+            </div>
+            <div class="shortcut-row">
+              <span>New tab / close tab</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Ctrl" data-macos="⌘" data-linux="Ctrl">Ctrl</kbd>
+                <kbd data-platform-text data-windows="T" data-macos="T" data-linux="T">T</kbd>
+                <kbd data-platform-text data-windows="W" data-macos="W" data-linux="W">W</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Settings</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Ctrl" data-macos="⌘" data-linux="Ctrl">Ctrl</kbd>
+                <kbd data-platform-text data-windows="," data-macos="," data-linux=",">,</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Terminal</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Ctrl" data-macos="⌃" data-linux="Ctrl">Ctrl</kbd>
+                <kbd data-platform-text data-windows="`" data-macos="`" data-linux="`">`</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Copy / cut / paste</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Ctrl" data-macos="⌘" data-linux="Ctrl">Ctrl</kbd>
+                <kbd data-platform-text data-windows="C" data-macos="C" data-linux="C">C</kbd>
+                <kbd data-platform-text data-windows="X" data-macos="X" data-linux="X">X</kbd>
+                <kbd data-platform-text data-windows="V" data-macos="V" data-linux="V">V</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Delete / rename</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Del" data-macos="⌘⌫" data-linux="Del">Del</kbd>
+                <kbd data-platform-text data-windows="F2" data-macos="↵" data-linux="F2">F2</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Reload / help</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="F5" data-macos="⌘R" data-linux="F5">F5</kbd>
+                <kbd data-platform-text data-windows="F1" data-macos="?" data-linux="F1">F1</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Back / forward</span>
+              <span class="shortcut-keys">
+                <kbd data-platform-text data-windows="Alt" data-macos="⌘" data-linux="Alt">Alt</kbd>
+                <kbd data-platform-text data-windows="←" data-macos="[" data-linux="←">←</kbd>
+                <kbd data-platform-text data-windows="→" data-macos="]" data-linux="→">→</kbd>
+              </span>
+            </div>
+            <div class="shortcut-row">
+              <span>Vim keys (optional)</span>
+              <span class="shortcut-keys"><kbd>j</kbd><kbd>k</kbd><kbd>h</kbd><kbd>l</kbd><kbd>/</kbd></span>
+            </div>
+            <p class="shortcut-card__note">Platform-native key labels. Check Help in the app for the full keymap.</p>
           </div>
         </div>
       </div>

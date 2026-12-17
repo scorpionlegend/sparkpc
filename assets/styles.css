@@ -2695,7 +2695,9 @@ h4 {
 .shortcut-card__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--white-12);
@@ -2706,10 +2708,32 @@ h4 {
   text-transform: uppercase;
 }
 
+.shortcut-card__head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .shortcut-card__head .icon {
   width: 18px;
   height: 18px;
   color: var(--lime);
+}
+
+.platform-switcher--compact {
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.platform-switcher--compact .platform-switcher__tab {
+  padding: 4px 7px;
+  font-size: 0.61rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .shortcut-row {
@@ -2731,6 +2755,13 @@ h4 {
   display: flex;
   gap: 4px;
   flex: 0 0 auto;
+}
+
+.shortcut-card__note {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.68rem;
+  line-height: 1.5;
 }
 
 kbd {
