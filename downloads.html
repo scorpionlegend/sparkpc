@@ -97,15 +97,18 @@
             <strong><span data-os-name>Windows</span> downloads</strong>
             <span class="os-picker__hint">Detected from your browser. Switch if you're downloading for another machine.</span>
           </div>
-          <label class="os-select">
-            <span class="os-select__label">Your version</span>
-            <select data-os-select aria-label="Choose your operating system">
-              <option value="windows">Windows</option>
-              <option value="macos">macOS</option>
-              <option value="linux">Linux</option>
-            </select>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
-          </label>
+          <div class="os-select" data-os-select>
+            <span class="os-select__label">Select OS</span>
+            <button class="os-select__button" type="button" data-os-button aria-expanded="false" aria-haspopup="listbox" aria-controls="os-menu">
+              <span data-os-button-label>Windows</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <div class="os-select__menu" id="os-menu" role="listbox" aria-label="Operating system" data-os-menu hidden>
+              <button type="button" role="option" data-os-option="windows" aria-selected="true">Windows</button>
+              <button type="button" role="option" data-os-option="macos" aria-selected="false">macOS</button>
+              <button type="button" role="option" data-os-option="linux" aria-selected="false">Linux</button>
+            </div>
+          </div>
         </div>
 
         <div class="download-grid">

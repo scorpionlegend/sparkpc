@@ -110,7 +110,11 @@
     activatePlatform(platformTabs[0].dataset.platformTab);
   }
 
-  const osSelect = document.querySelector("[data-os-select]");
+  const osDropdown = document.querySelector("[data-os-select]");
+  const osButton = document.querySelector("[data-os-button]");
+  const osMenu = document.querySelector("[data-os-menu]");
+  const osButtonLabel = document.querySelector("[data-os-button-label]");
+  const osOptions = Array.from(document.querySelectorAll("[data-os-option]"));
   const osName = document.querySelector("[data-os-name]");
   const downloadCards = Array.from(document.querySelectorAll("[data-download-app]"));
 
@@ -185,7 +189,10 @@
     const request = ++osRequest;
     const name = platformNames[platform] || "Windows";
 
-    if (osSelect) osSelect.value = platform;
+    if (osButtonLabel) osButtonLabel.textContent = name;
+    osOptions.forEach((option) => {
+      option.setAttribute("aria-selected", String(option.dataset.osOption === platform));
+    });
     if (osName) osName.textContent = name;
 
     downloadCards.forEach((card) => {
@@ -224,11 +231,50 @@
     }));
   };
 
-  if (osSelect && downloadCards.length) {
-    osSelect.addEventListener("change", () => applyOs(osSelect.value));
-    const detectedOs = detectOs();
-    osSelect.value = detectedOs;
-    applyOs(detectedOs);
+  const setOsMenu = (open) => {
+    if (!osMenu || !osButton) return;
+    osMenu.hidden = !open;
+    osButton.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const selected = osOptions.find((option) => option.getAttribute("aria-selected") === "true");
+      (selected || osOptions[0])?.focus();
+    }
+  };
+
+  if (osDropdown && osButton && osMenu && downloadCards.length) {
+    osButton.addEventListener("click", () => setOsMenu(osMenu.hidden));
+
+    osOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        applyOs(option.dataset.osOption);
+        setOsMenu(false);
+        osButton.focus();
+      });
+    });
+
+    osMenu.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const current = osOptions.indexOf(document.activeElement);
+      let next = 0;
+      if (event.key === "ArrowDown") next = (current + 1) % osOptions.length;
+      if (event.key === "ArrowUp") next = (current - 1 + osOptions.length) % osOptions.length;
+      if (event.key === "End") next = osOptions.length - 1;
+      osOptions[next].focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!osDropdown.contains(event.target)) setOsMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !osMenu.hidden) {
+        setOsMenu(false);
+        osButton.focus();
+      }
+    });
+
+    applyOs(detectOs());
   }
 
   const reveals = Array.from(document.querySelectorAll(".reveal"));

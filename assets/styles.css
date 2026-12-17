@@ -1920,16 +1920,10 @@ h4 {
 
 .os-select {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 8px;
-  padding: 7px 34px 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  cursor: pointer;
+  gap: 9px;
 }
 
 .os-select__label {
@@ -1939,27 +1933,78 @@ h4 {
   white-space: nowrap;
 }
 
-.os-select select {
-  max-width: 120px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
+.os-select__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 118px;
+  padding: 8px 12px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
   color: var(--ink);
   font-size: 0.8rem;
   font-weight: 800;
   line-height: 1.3;
   cursor: pointer;
-  appearance: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
-.os-select .icon {
-  position: absolute;
-  right: 11px;
+.os-select__button:hover {
+  border-color: var(--line-strong);
+  background: #eef2e9;
+}
+
+.os-select__button .icon {
   width: 14px;
   height: 14px;
   color: var(--ink-soft);
-  pointer-events: none;
+  transition: transform 0.18s ease;
+}
+
+.os-select__button[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.os-select__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+.os-select__menu[hidden] {
+  display: none;
+}
+
+.os-select__menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.os-select__menu button:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.os-select__menu button[aria-selected="true"] {
+  background: var(--forest);
+  color: #ffffff;
 }
 
 .download-grid {
@@ -4044,9 +4089,14 @@ kbd {
     width: 100%;
   }
 
-  .os-select select {
-    max-width: none;
-    margin-left: auto;
+  .os-select__button {
+    min-width: 150px;
+  }
+
+  .os-select__menu {
+    right: auto;
+    left: 0;
+    width: 100%;
   }
 
   .cmdr-mock__body {
