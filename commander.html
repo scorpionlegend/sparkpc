@@ -99,8 +99,15 @@
           </div>
 
           <div class="product-visual product-visual--commander">
-            <div class="cmdr-mock" role="img" aria-label="SparkPC Commander showing the embedded PowerShell terminal in its own full-width tab">
+            <div class="platform-switcher" role="group" aria-label="Preview Commander on another platform">
+              <span class="platform-switcher__label">Preview</span>
+              <button class="platform-switcher__tab" type="button" data-platform-tab="windows" aria-pressed="true">Windows</button>
+              <button class="platform-switcher__tab" type="button" data-platform-tab="macos" aria-pressed="false">macOS</button>
+              <button class="platform-switcher__tab" type="button" data-platform-tab="linux" aria-pressed="false">Linux</button>
+            </div>
+            <div class="cmdr-mock" id="commander-preview" data-platform-mock data-platform="windows" role="img" aria-label="SparkPC Commander showing the embedded terminal in its own full-width tab">
               <div class="cmdr-mock__titlebar">
+                <div class="cmdr-mock__mac-controls" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="cmdr-mock__tab">
                   <span class="cmdr-mock__tab-icon" aria-hidden="true">&gt;_</span>
                   <span>Terminal</span>
@@ -114,7 +121,7 @@
                 <span class="cmdr-mock__nav-btn" aria-hidden="true">→</span>
                 <span class="cmdr-mock__nav-btn" aria-hidden="true">↑</span>
                 <span class="cmdr-mock__nav-btn" aria-hidden="true">↻</span>
-                <span class="cmdr-mock__address">C:\Users\you\Documents</span>
+                <span class="cmdr-mock__address" data-platform-text data-windows="C:\Users\you\Documents" data-macos="/Users/you/Documents" data-linux="/home/you/Documents">C:\Users\you\Documents</span>
                 <span class="cmdr-mock__search"><i></i>Search this folder</span>
                 <span class="cmdr-mock__nav-btn" aria-hidden="true">⚙</span>
               </div>
@@ -144,9 +151,9 @@
                   </div>
                   <div class="cmdr-mock__side-group">
                     <strong>Drives</strong>
-                    <span>▣ C:\</span>
-                    <span>▣ D:\</span>
-                    <span>▣ F:\</span>
+                    <span data-platform-text data-windows="▣ C:\" data-macos="▣ Macintosh HD" data-linux="▣ /">▣ C:\</span>
+                    <span data-platform-text data-windows="▣ D:\" data-macos="▣ /" data-linux="▣ home">▣ D:\</span>
+                    <span data-platform-text data-windows="▣ F:\" data-macos="▣ Users" data-linux="▣ mnt">▣ F:\</span>
                   </div>
                   <div class="cmdr-mock__side-group">
                     <strong>Bookmarks</strong>
@@ -163,22 +170,22 @@
                   <div class="cmdr-mock__terminal-bar">
                     <span class="cmdr-mock__back">← Back to files</span>
                     <strong>Terminal</strong>
-                    <span class="cmdr-mock__exe">powershell.exe</span>
+                    <span class="cmdr-mock__exe" data-platform-text data-windows="powershell.exe" data-macos="zsh" data-linux="bash">powershell.exe</span>
                     <span class="cmdr-mock__term-action">cd here</span>
                     <span class="cmdr-mock__term-action">Clear</span>
                     <span class="cmdr-mock__term-action">Restart</span>
                     <span class="cmdr-mock__term-action">Open external</span>
                   </div>
                   <div class="cmdr-mock__terminal">
-                    <div>Windows PowerShell 5.1</div>
-                    <div>Copyright (C) Microsoft Corporation. All rights reserved.</div>
-                    <div class="cmdr-mock__prompt">PS C:\Users\you\Documents&gt; <span class="cmdr-mock__cursor"></span></div>
+                    <div data-platform-text data-windows="Windows PowerShell 5.1" data-macos="Last login: Today on ttys001" data-linux="Welcome to Ubuntu 24.04 LTS">Windows PowerShell 5.1</div>
+                    <div data-platform-text data-windows="Copyright (C) Microsoft Corporation. All rights reserved." data-macos="The default interactive shell is now zsh." data-linux="Last login: Today on tty1">Copyright (C) Microsoft Corporation. All rights reserved.</div>
+                    <div class="cmdr-mock__prompt"><span data-platform-text data-windows="PS C:\Users\you\Documents&gt;" data-macos="you@macbook Documents %" data-linux="you@linux:~/Documents$">PS C:\Users\you\Documents&gt;</span> <span class="cmdr-mock__cursor"></span></div>
                   </div>
                 </div>
               </div>
               <div class="cmdr-mock__status" aria-hidden="true">
                 <span>29 folder(s), 16 file(s)</span>
-                <span>45 item(s) in C:\Users\you\Documents</span>
+                <span data-platform-text data-windows="45 item(s) in C:\Users\you\Documents" data-macos="45 item(s) in /Users/you/Documents" data-linux="45 item(s) in /home/you/Documents">45 item(s) in C:\Users\you\Documents</span>
               </div>
             </div>
             <div class="product-visual__badge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-keyboard"></use></svg>Keyboard-first</div>

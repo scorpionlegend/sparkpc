@@ -80,6 +80,157 @@
     activateTour(tourTabs[0].dataset.tourTab);
   }
 
+  const platformTabs = Array.from(document.querySelectorAll("[data-platform-tab]"));
+  const platformMocks = Array.from(document.querySelectorAll("[data-platform-mock]"));
+  const platformNames = { windows: "Windows", macos: "macOS", linux: "Linux" };
+
+  if (platformTabs.length && platformMocks.length) {
+    const activatePlatform = (platform) => {
+      platformTabs.forEach((tab) => {
+        tab.setAttribute("aria-pressed", String(tab.dataset.platformTab === platform));
+      });
+
+      platformMocks.forEach((mock) => {
+        mock.dataset.platform = platform;
+        mock.setAttribute(
+          "aria-label",
+          `SparkPC Commander on ${platformNames[platform] || platform} showing the embedded terminal in its own full-width tab`
+        );
+        mock.querySelectorAll("[data-platform-text]").forEach((element) => {
+          const value = element.dataset[platform];
+          if (typeof value === "string") element.textContent = value;
+        });
+      });
+    };
+
+    platformTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activatePlatform(tab.dataset.platformTab));
+    });
+
+    activatePlatform(platformTabs[0].dataset.platformTab);
+  }
+
+  const osSelect = document.querySelector("[data-os-select]");
+  const osName = document.querySelector("[data-os-name]");
+  const downloadCards = Array.from(document.querySelectorAll("[data-download-app]"));
+
+  const detectOs = () => {
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const userAgent = navigator.userAgent || "";
+    if (/win/i.test(platform) || /windows/i.test(userAgent)) return "windows";
+    if (/mac/i.test(platform) || /macintosh|mac os x/i.test(userAgent)) return "macos";
+    if (/linux|x11/i.test(platform) || /linux|x11/i.test(userAgent)) return "linux";
+    return "windows";
+  };
+
+  const assetRules = {
+    windows: {
+      tokens: /(windows|win32|win64|win-)/i,
+      extensions: /\.(exe|msi|msix|zip)$/i,
+      preference: [/setup\.exe$/i, /\.msi$/i, /\.exe$/i, /\.zip$/i]
+    },
+    macos: {
+      tokens: /(macos|darwin|osx|apple)/i,
+      extensions: /\.(dmg|pkg|tar\.gz)$/i,
+      preference: [/\.dmg$/i, /\.pkg$/i, /\.tar\.gz$/i]
+    },
+    linux: {
+      tokens: /(linux|appimage|flatpak|\.deb$|\.rpm$)/i,
+      extensions: /\.(appimage|deb|rpm|flatpak|tar\.gz)$/i,
+      preference: [/\.appimage$/i, /\.deb$/i, /\.rpm$/i, /\.flatpak$/i, /\.tar\.gz$/i]
+    }
+  };
+
+  const otherPlatformTokens = {
+    windows: /(macos|darwin|osx|linux|appimage|\.deb$|\.rpm$|flatpak)/i,
+    macos: /(windows|win32|win64|linux|appimage|\.deb$|\.rpm$|flatpak)/i,
+    linux: /(windows|win32|win64|macos|darwin|osx)/i
+  };
+
+  const pickAsset = (assets, platform) => {
+    const rule = assetRules[platform];
+    const candidates = (assets || []).filter((asset) => {
+      const name = asset.name || "";
+      if (/(sha|checksum|sig|asc|json|txt|yml|yaml)/i.test(name)) return false;
+      if (otherPlatformTokens[platform].test(name)) return false;
+      return rule.tokens.test(name) || rule.extensions.test(name);
+    });
+
+    candidates.sort((a, b) => {
+      const score = (asset) => {
+        const index = rule.preference.findIndex((pattern) => pattern.test(asset.name));
+        return index === -1 ? 99 : index;
+      };
+      return score(a) - score(b);
+    });
+
+    return candidates[0] || null;
+  };
+
+  const releaseCache = new Map();
+  let osRequest = 0;
+
+  const getLatestRelease = async (repo) => {
+    if (releaseCache.has(repo)) return releaseCache.get(repo);
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) throw new Error(`Release request failed: ${response.status}`);
+    const release = await response.json();
+    releaseCache.set(repo, release);
+    return release;
+  };
+
+  const applyOs = async (platform) => {
+    const request = ++osRequest;
+    const name = platformNames[platform] || "Windows";
+
+    if (osSelect) osSelect.value = platform;
+    if (osName) osName.textContent = name;
+
+    downloadCards.forEach((card) => {
+      const button = card.querySelector("[data-download-button]");
+      const label = card.querySelector("[data-download-label]");
+      const detail = card.querySelector("[data-download-detail]");
+      if (!button || !label) return;
+      button.href = card.dataset.releasesUrl;
+      button.removeAttribute("title");
+      label.textContent = `View ${name} releases`;
+      if (detail) detail.textContent = "Checking the latest release…";
+    });
+
+    await Promise.all(downloadCards.map(async (card) => {
+      const button = card.querySelector("[data-download-button]");
+      const label = card.querySelector("[data-download-label]");
+      const detail = card.querySelector("[data-download-detail]");
+      if (!button || !label) return;
+
+      try {
+        const release = await getLatestRelease(card.dataset.repo);
+        if (request !== osRequest) return;
+        const asset = pickAsset(release.assets, platform);
+        if (asset) {
+          button.href = asset.browser_download_url;
+          button.title = asset.name;
+          label.textContent = `Download for ${name}`;
+          if (detail) detail.textContent = asset.name;
+        } else if (detail) {
+          detail.textContent = `No ${name} asset in the latest release`;
+        }
+      } catch {
+        if (request !== osRequest) return;
+        if (detail) detail.textContent = "Couldn't check the release - use the release page";
+      }
+    }));
+  };
+
+  if (osSelect && downloadCards.length) {
+    osSelect.addEventListener("change", () => applyOs(osSelect.value));
+    const detectedOs = detectOs();
+    osSelect.value = detectedOs;
+    applyOs(detectedOs);
+  }
+
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -91,8 +91,25 @@
           <p>Each app has its own release page, platform packages and source repository.</p>
         </div>
 
+        <div class="os-picker" data-os-picker>
+          <div class="os-picker__copy">
+            <span class="os-picker__eyebrow">Recommended for your device</span>
+            <strong><span data-os-name>Windows</span> downloads</strong>
+            <span class="os-picker__hint">Detected from your browser. Switch if you're downloading for another machine.</span>
+          </div>
+          <label class="os-select">
+            <span class="os-select__label">Your version</span>
+            <select data-os-select aria-label="Choose your operating system">
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+          </label>
+        </div>
+
         <div class="download-grid">
-          <article class="download-card download-card--antivirus">
+          <article class="download-card download-card--antivirus" data-download-app="antivirus" data-repo="scorpionlegend/sparkpc-antivirus" data-releases-url="https://github.com/scorpionlegend/sparkpc-antivirus/releases/latest">
             <div class="download-card__top">
               <img src="assets/products/antivirus.svg" alt="">
               <span>Security</span>
@@ -104,15 +121,16 @@
               <span>Windows</span><span>macOS</span><span>Linux</span>
             </div>
             <div class="download-card__actions">
-              <a class="btn btn--green btn--small" href="https://github.com/scorpionlegend/sparkpc-antivirus/releases/latest" target="_blank" rel="noopener">
-                Download latest
+              <a class="btn btn--green btn--small" data-download-button href="https://github.com/scorpionlegend/sparkpc-antivirus/releases/latest" target="_blank" rel="noopener">
+                <span data-download-label>Download latest</span>
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
               </a>
+              <span class="download-card__detail" data-download-detail aria-live="polite">Latest release</span>
               <a class="text-link text-link--plain" href="antivirus.html">Product page <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
             </div>
           </article>
 
-          <article class="download-card download-card--tuneup">
+          <article class="download-card download-card--tuneup" data-download-app="tuneup" data-repo="scorpionlegend/sparkpc-tuneup" data-releases-url="https://github.com/scorpionlegend/sparkpc-tuneup/releases/latest">
             <div class="download-card__top">
               <img src="assets/products/tuneup.png" alt="">
               <span>Performance</span>
@@ -123,15 +141,16 @@
               <span>Windows</span><span>macOS</span><span>Linux</span>
             </div>
             <div class="download-card__actions">
-              <a class="btn btn--green btn--small" href="https://github.com/scorpionlegend/sparkpc-tuneup/releases/latest" target="_blank" rel="noopener">
-                Download latest
+              <a class="btn btn--green btn--small" data-download-button href="https://github.com/scorpionlegend/sparkpc-tuneup/releases/latest" target="_blank" rel="noopener">
+                <span data-download-label>Download latest</span>
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
               </a>
+              <span class="download-card__detail" data-download-detail aria-live="polite">Latest release</span>
               <a class="text-link text-link--plain" href="tuneup.html">Product page <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
             </div>
           </article>
 
-          <article class="download-card download-card--commander">
+          <article class="download-card download-card--commander" data-download-app="commander" data-repo="scorpionlegend/sparkpc-commander" data-releases-url="https://github.com/scorpionlegend/sparkpc-commander/releases/latest">
             <div class="download-card__top">
               <img src="assets/products/commander.png" alt="">
               <span>File management</span>
@@ -142,10 +161,11 @@
               <span>Windows</span><span>macOS</span><span>Linux</span>
             </div>
             <div class="download-card__actions">
-              <a class="btn btn--green btn--small" href="https://github.com/scorpionlegend/sparkpc-commander/releases" target="_blank" rel="noopener">
-                View releases
+              <a class="btn btn--green btn--small" data-download-button href="https://github.com/scorpionlegend/sparkpc-commander/releases/latest" target="_blank" rel="noopener">
+                <span data-download-label>Download latest</span>
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
               </a>
+              <span class="download-card__detail" data-download-detail aria-live="polite">Latest release</span>
               <a class="text-link text-link--plain" href="commander.html">Product page <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
             </div>
           </article>
