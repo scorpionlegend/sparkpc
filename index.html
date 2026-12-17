@@ -235,38 +235,86 @@
               <a class="text-link" href="https://github.com/scorpionlegend/sparkpc-commander" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
             </div>
             <div class="product-card__art">
-              <div class="app-mock" role="img" aria-label="Preview of the SparkPC Commander file explorer">
-                <div class="app-mock__titlebar">
-                  <span class="app-mock__traffic"><i></i><i></i><i></i></span>
-                  <div class="app-mock__tabs">
-                    <span class="app-mock__tab is-active">Documents</span>
-                    <span class="app-mock__tab">Projects</span>
-                    <span class="app-mock__tab-add">+</span>
+              <div class="cmdr-mock" role="img" aria-label="SparkPC Commander showing the embedded PowerShell terminal in its own full-width tab">
+                <div class="cmdr-mock__titlebar">
+                  <div class="cmdr-mock__tab">
+                    <span class="cmdr-mock__tab-icon" aria-hidden="true">&gt;_</span>
+                    <span>Terminal</span>
+                    <span class="cmdr-mock__tab-close" aria-hidden="true">×</span>
+                  </div>
+                  <span class="cmdr-mock__tab-add" aria-hidden="true">+</span>
+                  <div class="cmdr-mock__window-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></div>
+                </div>
+                <div class="cmdr-mock__nav">
+                  <span class="cmdr-mock__nav-btn" aria-hidden="true">←</span>
+                  <span class="cmdr-mock__nav-btn" aria-hidden="true">→</span>
+                  <span class="cmdr-mock__nav-btn" aria-hidden="true">↑</span>
+                  <span class="cmdr-mock__nav-btn" aria-hidden="true">↻</span>
+                  <span class="cmdr-mock__address">C:\Users\you\Documents</span>
+                  <span class="cmdr-mock__search"><i></i>Search this folder</span>
+                  <span class="cmdr-mock__nav-btn" aria-hidden="true">⚙</span>
+                </div>
+                <div class="cmdr-mock__actions" aria-hidden="true">
+                  <span><i class="cmdr-mock__action-icon cmdr-mock__action-icon--folder"></i>Folder</span>
+                  <span><i class="cmdr-mock__action-icon cmdr-mock__action-icon--file"></i>File</span>
+                  <span class="cmdr-mock__action-sep"></span>
+                  <span>Rename</span>
+                  <span>Delete</span>
+                  <span class="cmdr-mock__action-sep"></span>
+                  <span>Copy</span>
+                  <span>Cut</span>
+                  <span>Paste</span>
+                  <span class="cmdr-mock__view">View ▾</span>
+                </div>
+                <div class="cmdr-mock__body">
+                  <aside class="cmdr-mock__sidebar" aria-hidden="true">
+                    <div class="cmdr-mock__side-group">
+                      <strong>Places</strong>
+                      <span>⌂ Home</span>
+                      <span>▦ Desktop</span>
+                      <span>↓ Downloads</span>
+                      <span class="is-active">▤ Documents</span>
+                      <span>▧ Pictures</span>
+                      <span>♪ Music</span>
+                      <span>▣ Videos</span>
+                    </div>
+                    <div class="cmdr-mock__side-group">
+                      <strong>Drives</strong>
+                      <span>▣ C:\</span>
+                      <span>▣ D:\</span>
+                      <span>▣ F:\</span>
+                    </div>
+                    <div class="cmdr-mock__side-group">
+                      <strong>Bookmarks</strong>
+                      <small>No bookmarks yet</small>
+                      <span>+ Bookmark this folder</span>
+                    </div>
+                    <div class="cmdr-mock__side-group">
+                      <strong>Tools</strong>
+                      <span class="is-active">&gt;_ Terminal</span>
+                      <span>? Help</span>
+                    </div>
+                  </aside>
+                  <div class="cmdr-mock__main">
+                    <div class="cmdr-mock__terminal-bar">
+                      <span class="cmdr-mock__back">← Back to files</span>
+                      <strong>Terminal</strong>
+                      <span class="cmdr-mock__exe">powershell.exe</span>
+                      <span class="cmdr-mock__term-action">cd here</span>
+                      <span class="cmdr-mock__term-action">Clear</span>
+                      <span class="cmdr-mock__term-action">Restart</span>
+                      <span class="cmdr-mock__term-action">Open external</span>
+                    </div>
+                    <div class="cmdr-mock__terminal">
+                      <div>Windows PowerShell 5.1</div>
+                      <div>Copyright (C) Microsoft Corporation. All rights reserved.</div>
+                      <div class="cmdr-mock__prompt">PS C:\Users\you\Documents&gt; <span class="cmdr-mock__cursor"></span></div>
+                    </div>
                   </div>
                 </div>
-                <div class="app-mock__toolbar">
-                  <b>←</b><b>→</b>
-                  <span class="app-mock__address">C:\Users\you\Documents</span>
-                </div>
-                <div class="app-mock__body">
-                  <div class="app-mock__sidebar" aria-hidden="true">
-                    <span class="is-active">Home</span>
-                    <span>Documents</span>
-                    <span>Downloads</span>
-                    <span>Pictures</span>
-                  </div>
-                  <div class="app-mock__files">
-                    <div class="app-mock__row app-mock__row--head"><span>Name</span><span>Modified</span><span>Size</span></div>
-                    <div class="app-mock__row"><span class="app-mock__name"><i></i>Projects</span><span>Today</span><span>--</span></div>
-                    <div class="app-mock__row"><span class="app-mock__name"><i></i>Tax docs</span><span>Yesterday</span><span>--</span></div>
-                    <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>notes.md</span><span>May 12</span><span>4 KB</span></div>
-                    <div class="app-mock__row"><span class="app-mock__name"><i class="zip"></i>backup.zip</span><span>May 10</span><span>28 MB</span></div>
-                    <div class="app-mock__row"><span class="app-mock__name"><i class="img"></i>screenshot.png</span><span>May 08</span><span>1.2 MB</span></div>
-                  </div>
-                </div>
-                <div class="app-mock__terminal" aria-hidden="true">
-                  <div class="app-mock__terminal-head"><span>Terminal</span><span>PowerShell</span></div>
-                  <div><span class="app-mock__prompt">PS C:\Users\you\Documents&gt;</span> <span class="app-mock__cursor"></span></div>
+                <div class="cmdr-mock__status" aria-hidden="true">
+                  <span>29 folder(s), 16 file(s)</span>
+                  <span>45 item(s) in C:\Users\you\Documents</span>
                 </div>
               </div>
             </div>
@@ -425,45 +473,86 @@
             </div>
           </div>
           <div class="tour-panel__media">
-            <div class="app-mock" role="img" aria-label="Preview of the SparkPC Commander file explorer">
-              <div class="app-mock__titlebar">
-                <span class="app-mock__traffic"><i></i><i></i><i></i></span>
-                <div class="app-mock__tabs">
-                  <span class="app-mock__tab is-active">Documents</span>
-                  <span class="app-mock__tab">Downloads</span>
-                  <span class="app-mock__tab">Projects</span>
-                  <span class="app-mock__tab-add">+</span>
+            <div class="cmdr-mock" role="img" aria-label="SparkPC Commander showing the embedded PowerShell terminal in its own full-width tab">
+              <div class="cmdr-mock__titlebar">
+                <div class="cmdr-mock__tab">
+                  <span class="cmdr-mock__tab-icon" aria-hidden="true">&gt;_</span>
+                  <span>Terminal</span>
+                  <span class="cmdr-mock__tab-close" aria-hidden="true">×</span>
+                </div>
+                <span class="cmdr-mock__tab-add" aria-hidden="true">+</span>
+                <div class="cmdr-mock__window-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></div>
+              </div>
+              <div class="cmdr-mock__nav">
+                <span class="cmdr-mock__nav-btn" aria-hidden="true">←</span>
+                <span class="cmdr-mock__nav-btn" aria-hidden="true">→</span>
+                <span class="cmdr-mock__nav-btn" aria-hidden="true">↑</span>
+                <span class="cmdr-mock__nav-btn" aria-hidden="true">↻</span>
+                <span class="cmdr-mock__address">C:\Users\you\Documents</span>
+                <span class="cmdr-mock__search"><i></i>Search this folder</span>
+                <span class="cmdr-mock__nav-btn" aria-hidden="true">⚙</span>
+              </div>
+              <div class="cmdr-mock__actions" aria-hidden="true">
+                <span><i class="cmdr-mock__action-icon cmdr-mock__action-icon--folder"></i>Folder</span>
+                <span><i class="cmdr-mock__action-icon cmdr-mock__action-icon--file"></i>File</span>
+                <span class="cmdr-mock__action-sep"></span>
+                <span>Rename</span>
+                <span>Delete</span>
+                <span class="cmdr-mock__action-sep"></span>
+                <span>Copy</span>
+                <span>Cut</span>
+                <span>Paste</span>
+                <span class="cmdr-mock__view">View ▾</span>
+              </div>
+              <div class="cmdr-mock__body">
+                <aside class="cmdr-mock__sidebar" aria-hidden="true">
+                  <div class="cmdr-mock__side-group">
+                    <strong>Places</strong>
+                    <span>⌂ Home</span>
+                    <span>▦ Desktop</span>
+                    <span>↓ Downloads</span>
+                    <span class="is-active">▤ Documents</span>
+                    <span>▧ Pictures</span>
+                    <span>♪ Music</span>
+                    <span>▣ Videos</span>
+                  </div>
+                  <div class="cmdr-mock__side-group">
+                    <strong>Drives</strong>
+                    <span>▣ C:\</span>
+                    <span>▣ D:\</span>
+                    <span>▣ F:\</span>
+                  </div>
+                  <div class="cmdr-mock__side-group">
+                    <strong>Bookmarks</strong>
+                    <small>No bookmarks yet</small>
+                    <span>+ Bookmark this folder</span>
+                  </div>
+                  <div class="cmdr-mock__side-group">
+                    <strong>Tools</strong>
+                    <span class="is-active">&gt;_ Terminal</span>
+                    <span>? Help</span>
+                  </div>
+                </aside>
+                <div class="cmdr-mock__main">
+                  <div class="cmdr-mock__terminal-bar">
+                    <span class="cmdr-mock__back">← Back to files</span>
+                    <strong>Terminal</strong>
+                    <span class="cmdr-mock__exe">powershell.exe</span>
+                    <span class="cmdr-mock__term-action">cd here</span>
+                    <span class="cmdr-mock__term-action">Clear</span>
+                    <span class="cmdr-mock__term-action">Restart</span>
+                    <span class="cmdr-mock__term-action">Open external</span>
+                  </div>
+                  <div class="cmdr-mock__terminal">
+                    <div>Windows PowerShell 5.1</div>
+                    <div>Copyright (C) Microsoft Corporation. All rights reserved.</div>
+                    <div class="cmdr-mock__prompt">PS C:\Users\you\Documents&gt; <span class="cmdr-mock__cursor"></span></div>
+                  </div>
                 </div>
               </div>
-              <div class="app-mock__toolbar">
-                <b>←</b><b>→</b>
-                <span class="app-mock__address">C:\Users\you\Documents</span>
-                <span class="app-mock__search">Search</span>
-              </div>
-              <div class="app-mock__body">
-                <div class="app-mock__sidebar" aria-hidden="true">
-                  <span class="is-active">Home</span>
-                  <span>Desktop</span>
-                  <span>Documents</span>
-                  <span>Downloads</span>
-                  <span>Pictures</span>
-                  <span>Music</span>
-                  <span>Videos</span>
-                  <span>This PC</span>
-                </div>
-                <div class="app-mock__files">
-                  <div class="app-mock__row app-mock__row--head"><span>Name</span><span>Modified</span><span>Size</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i></i>Projects</span><span>Today</span><span>--</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i></i>Tax docs</span><span>Yesterday</span><span>--</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>notes.md</span><span>May 12</span><span>4 KB</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i class="zip"></i>backup.zip</span><span>May 10</span><span>28 MB</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i class="img"></i>screenshot.png</span><span>May 08</span><span>1.2 MB</span></div>
-                  <div class="app-mock__row"><span class="app-mock__name"><i class="file"></i>setup.exe</span><span>May 03</span><span>8.4 MB</span></div>
-                </div>
-              </div>
-              <div class="app-mock__terminal" aria-hidden="true">
-                <div class="app-mock__terminal-head"><span>Terminal</span><span>PowerShell</span></div>
-                <div><span class="app-mock__prompt">PS C:\Users\you\Documents&gt;</span> Get-ChildItem<span class="app-mock__cursor"></span></div>
+              <div class="cmdr-mock__status" aria-hidden="true">
+                <span>29 folder(s), 16 file(s)</span>
+                <span>45 item(s) in C:\Users\you\Documents</span>
               </div>
             </div>
           </div>
