@@ -2740,7 +2740,8 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   padding: 8px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.68);
@@ -2753,8 +2754,26 @@ h4 {
 
 .shortcut-keys {
   display: flex;
-  gap: 4px;
-  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+
+.shortcut-chord {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.shortcut-separator {
+  color: rgba(255, 255, 255, 0.33);
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+kbd[hidden] {
+  display: none;
 }
 
 .shortcut-card__note {

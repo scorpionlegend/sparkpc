@@ -102,7 +102,9 @@
 
       scope.querySelectorAll("[data-platform-text]").forEach((element) => {
         const value = element.dataset[platform];
-        if (typeof value === "string") element.textContent = value;
+        if (typeof value !== "string") return;
+        element.textContent = value;
+        element.hidden = value.length === 0;
       });
     };
 
