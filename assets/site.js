@@ -80,17 +80,19 @@
     activateTour(tourTabs[0].dataset.tourTab);
   }
 
-  const platformTabs = Array.from(document.querySelectorAll("[data-platform-tab]"));
-  const platformMocks = Array.from(document.querySelectorAll("[data-platform-mock]"));
   const platformNames = { windows: "Windows", macos: "macOS", linux: "Linux" };
 
-  if (platformTabs.length && platformMocks.length) {
+  document.querySelectorAll("[data-platform-scope]").forEach((scope) => {
+    const tabs = Array.from(scope.querySelectorAll("[data-platform-tab]"));
+    const mocks = Array.from(scope.querySelectorAll("[data-platform-mock]"));
+    if (!tabs.length) return;
+
     const activatePlatform = (platform) => {
-      platformTabs.forEach((tab) => {
+      tabs.forEach((tab) => {
         tab.setAttribute("aria-pressed", String(tab.dataset.platformTab === platform));
       });
 
-      platformMocks.forEach((mock) => {
+      mocks.forEach((mock) => {
         mock.dataset.platform = platform;
         mock.setAttribute(
           "aria-label",
@@ -98,18 +100,18 @@
         );
       });
 
-      document.querySelectorAll("[data-platform-text]").forEach((element) => {
+      scope.querySelectorAll("[data-platform-text]").forEach((element) => {
         const value = element.dataset[platform];
         if (typeof value === "string") element.textContent = value;
       });
     };
 
-    platformTabs.forEach((tab) => {
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => activatePlatform(tab.dataset.platformTab));
     });
 
-    activatePlatform(platformTabs[0].dataset.platformTab);
-  }
+    activatePlatform(tabs[0].dataset.platformTab);
+  });
 
   const osDropdown = document.querySelector("[data-os-select]");
   const osButton = document.querySelector("[data-os-button]");
